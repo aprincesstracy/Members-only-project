@@ -1,0 +1,21 @@
+<h1>Messages</h1>
+
+<% if (user) { %>
+  <a href="/new">New Message</a>
+<% } %>
+
+<% messages.forEach(msg => { %>
+  <h3><%= msg.title %></h3>
+  <p><%= msg.text %></p>
+
+  <% if (user && user.membership_status) { %>
+    <p><%= msg.first_name %> <%= msg.last_name %></p>
+    <p><%= msg.created_at %></p>
+  <% } %>
+
+  <% if (user && user.is_admin) { %>
+    <form method="POST" action="/messages/<%= msg.id %>/delete">
+      <button>Delete</button>
+    </form>
+  <% } %>
+<% }) %>
